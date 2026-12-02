@@ -6,30 +6,30 @@
             @csrf
             @method('PUT')
             <fieldset class="fieldset">
-                <legend class="fieldset-legend">Title</legend>
+                <legend class="fieldset-legend">{{ __('Title') }}</legend>
                 <input name="title" value="{{ old('title') ?? $post->title }}" type="text" class="input w-full @error('title') input-error @enderror" placeholder="Title" />
                 @error('title')
                     <p class="label text-error">{{$message}}</p>
                 @enderror
             </fieldset>
             <fieldset class="fieldset">
-                <legend class="fieldset-legend">Content</legend>
+                <legend class="fieldset-legend">{{ __('Content') }}</legend>
                 <textarea name="body" class="textarea h-36 w-full @error('body') textarea-error @enderror" placeholder="Some content here">{{ old('body', $post->body) }}</textarea>
                 @error('body')
                     <p class="label text-error">{{$message}}</p>
                 @enderror
             </fieldset>
             <fieldset class="fieldset">
-                <legend class="fieldset-legend">Category</legend>
+                <legend class="fieldset-legend">{{ __('Category') }}</legend>
                 <select name="category_id" class="select w-full">
-                    <option value="">Uncategorized</option>
+                    <option value="">{{ __('Uncategorized') }}</option>
                     @foreach($categories as $category)
                         <option value="{{ $category->id }}" @selected(old('category_id', $post->category_id) == $category->id)>{{ $category->name }}</option>
                     @endforeach
                 </select>
                 @error('category_id') <p class="text-error">{{ $message }}</p> @enderror
             </fieldset>
-            <button class="btn btn-primary">Update</button>
+            <button class="btn btn-primary">{{ __('Update') }}</button>
         </form>
     </div>
 @endsection

@@ -6,7 +6,7 @@
             class="card bg-base-300 shadow-sm w-2/3 mx-auto p-3">
             @csrf
             <fieldset class="fieldset">
-                <legend class="fieldset-legend">Title</legend>
+                <legend class="fieldset-legend">{{ __('Title') }}</legend>
                 <input name="title" value="{{ old('title') }}" type="text"
                     class="input w-full @error('title') input-error @enderror" placeholder="Title" />
                 @error('title')
@@ -14,7 +14,7 @@
                 @enderror
             </fieldset>
             <fieldset class="fieldset">
-                <legend class="fieldset-legend">Content</legend>
+                <legend class="fieldset-legend">{{ __('Content') }}</legend>
                 <textarea name="body" class="textarea h-36 w-full @error('body') textarea-error @enderror"
                     placeholder="Some content here">{{ old('body') }}</textarea>
                 @error('body')
@@ -22,7 +22,7 @@
                 @enderror
             </fieldset>
             <fieldset class="fieldset">
-                <legend class="fieldset-legend">Image</legend>
+                <legend class="fieldset-legend">{{ __('Image') }}</legend>
                 <input name="images[]" type="file" multiple accept="image/*"
                     class="file-input w-full @error('images.*') file-input-error @enderror" />
                 @error('images.*')
@@ -31,26 +31,26 @@
             </fieldset>
             {{-- borked daisyUI doesnt have multiple select --}}
             <fieldset class="fieldset">
-                <legend class="fieldset-legend">Tags</legend>
+                <legend class="fieldset-legend">{{ __('Tags') }}</legend>
                 <select multiple class="select">
                     <option disabled selected>Pick a browser</option>
                     @foreach($tags as $tag)
                         <option>{{ $tag->name }}</option>
                     @endforeach
                 </select>
-                <span class="label">Optional</span>
+                <span class="label">{{ __('Optional') }}</span>
             </fieldset>
             <fieldset class="fieldset">
-                <legend class="fieldset-legend">Category</legend>
+                <legend class="fieldset-legend">{{ __('Category') }}</legend>
                 <select name="category_id" class="select w-full">
-                    <option value="">Uncategorized</option>
+                    <option value="">{{ __('Uncategorized') }}</option>
                     @foreach($categories as $category)
                         <option value="{{ $category->id }}" @selected(old('category_id', null) == $category->id)>{{ $category->name }}</option>
                     @endforeach
                 </select>
                 @error('category_id') <p class="text-error">{{ $message }}</p> @enderror
             </fieldset>
-            <button class="btn btn-primary">Create</button>
+            <button class="btn btn-primary">{{ __('Create') }}</button>
         </form>
     </div>
 @endsection

@@ -9,11 +9,11 @@
             </div>
             <ul tabindex="-1" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
                 @auth
-                    <li><a href="{{ route('feed') }}">Feed</a></li>
+                    <li><a href="{{ route('feed') }}">{{ __('Feed') }}</a></li>
                     <li>
-                        <a>Admin</a>
+                        <a>{{ __('Admin') }}</a>
                         <ul class="p-2">
-                            <li><a href="{{ route('posts.index') }}">Posts</a></li>
+                            <li><a href="{{ route('posts.index') }}">{{ __('Posts') }}</a></li>
                         </ul>
                     </li>
                 @endauth
@@ -25,12 +25,12 @@
     <div class="navbar-center hidden lg:flex">
         <ul class="menu menu-horizontal px-1">
             @auth
-                <li><a href="{{ route('feed') }}">Feed</a></li>
+                <li><a href="{{ route('feed') }}">{{ __('Feed') }}</a></li>
                 <li>
                     <details>
-                        <summary>Admin</summary>
+                        <summary>{{ __('Admin') }}</summary>
                         <ul class="p-2 bg-base-100 w-40 z-1">
-                            <li><a href="{{ route('posts.index') }}">Posts</a></li>
+                            <li><a href="{{ route('posts.index') }}">{{ __('Posts') }}</a></li>
                         </ul>
                     </details>
                 </li>
@@ -40,7 +40,7 @@
                     <details>
                         <summary>{{$category->name}}</summary>
                         <ul class="p-2 bg-base-100 w-40 z-1">
-                            <li><a href="{{ route('category', $category) }}">All</a></li>
+                            <li><a href="{{ route('category', $category) }}">{{ __('All') }}</a></li>
                             @foreach($category->children as $category)
                                 <li><a href="{{ route('category', $category) }}">{{ $category->name }}</a></li>
                             @endforeach
@@ -55,19 +55,19 @@
             <div class="dropdown dropdown-end">
                 <div tabindex="0" role="button" class="btn m-1">{{ auth()->user()->name }}</div>
                 <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
-                    <li><a href="{{ route('profile.edit') }}">Profile</a></li>
+                    <li><a href="{{ route('profile.edit') }}">{{ __('Profile') }}</a></li>
                     <li>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
-                            <button>Logout</button>
+                            <button>{{ __('Logout') }}</button>
                         </form>
                     </li>
 
                 </ul>
             </div>
         @else
-            <a href="{{ route('register') }}" class="btn btn-primary">Register</a>
-            <a href="{{ route('login') }}" class="btn btn-secondary">Login</a>
+            <a href="{{ route('register') }}" class="btn btn-primary">{{ __('Register') }}</a>
+            <a href="{{ route('login') }}" class="btn btn-secondary">{{ __('Login') }}</a>
         @endauth
 
     </div>

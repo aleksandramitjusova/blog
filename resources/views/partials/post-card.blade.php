@@ -25,8 +25,8 @@
              </a>
          </span>
          <span class="text-base-content/70">{{ $post->created_at->diffForHumans() }}</span>
-         <span class="text-base-content/70"><b>Comments:</b> {{ $post->comments_count }}</span>
-         <span class="text-base-content/70"><b>Likes:</b>
+         <span class="text-base-content/70"><b>{{ __('Comments:') }}</b> {{ $post->comments_count }}</span>
+         <span class="text-base-content/70"><b>{{ __('Likes:') }}</b>
             <div class="tooltip">
                 <div class="tooltip-content">
                     @foreach($post->likedUsers as $liker)
@@ -36,7 +36,7 @@
                 <span>{{ $post->likes_count }}</span>
             </div>
         </span>
-         <div class="badge badge-secondary">{{ $post->category?->name ?? 'Uncategorized' }}</div>
+         <div class="badge badge-secondary">{{ $post->category?->name ?? __('Uncategorized') }}</div>
          <div class="flex flex-wrap gap-1">
              @foreach ($post->tags as $tag)
                  <div class="badge badge-outline badge-primary">{{ $tag->name }}</div>
@@ -47,9 +47,9 @@
             <form action="{{route('like', $post)}}" method="POST">
                 @csrf
                 @if($post->authHasLiked)
-                    <button class="btn btn-error">Unlike</button>
+                    <button class="btn btn-error">{{ __('Unlike') }}</button>
                 @else
-                    <button class="btn btn-primary">Like</button>
+                    <button class="btn btn-primary">{{ __('Like') }}</button>
                 @endif
             </form>
             @endauth

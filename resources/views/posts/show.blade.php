@@ -1,28 +1,28 @@
 @extends('partials.layout')
 @section('content')
     <div class="container mx-auto">
-        <a href="{{ url()->previous() }}" class="btn btn-primary">Back</a>
+        <a href="{{ route('posts.index') }}" class="btn btn-primary">{{ __('Back') }}</a>
         <div class="card bg-base-300 shadow-sm">
             <table class="table table-zebra">
                 <tbody>
                     <tr>
-                        <th>ID</th>
+                        <th>{{ __('ID') }}</th>
                         <td>{{ $post->id }}</td>
                     </tr>
                     <tr>
-                        <th>Title</th>
+                        <th>{{ __('Title') }}</th>
                         <td>{{ $post->title }}</td>
                     </tr>
                     <tr>
-                        <th>Content</th>
-                        <td>{{ $post->body }}</td>
+                        <th>{{ __('Content') }}</th>
+                        <td>{!! $post->displayBody !!}</td>
                     </tr>
                     <tr>
-                        <th>Created</th>
+                        <th>{{ __('Created') }}</th>
                         <td>{{ $post->created_at }}</td>
                     </tr>
                     <tr>
-                        <th>Updated</th>
+                        <th>{{ __('Updated') }}</th>
                         <td>{{ $post->updated_at }}</td>
                     </tr>
                 </tbody>
