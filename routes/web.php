@@ -1,5 +1,6 @@
 <?php
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
@@ -9,6 +10,7 @@ Route::get('/post/{post}', [PublicController::class, 'post'])->name('post');
 Route::get('/user/{user}', [PublicController::class, 'user'])->name('user');
 Route::get('/category/{category}', [PublicController::class, 'category'])->name('category');
 Route::middleware('auth')->group(function () {
+    Route::post('/post/{post}/comments', [CommentController::class, 'store'])->name('comments.store');
     Route::post('/user/{user}', [PublicController::class, 'follow'])->name('follow');
     Route::post('/post/{post}', [PublicController::class, 'like'])->name('like');
     Route::get('/feed', [PublicController::class, 'feed'])->name('feed');
