@@ -1,16 +1,21 @@
-1. clone project
-2. winget install vscode git php 
-3. bun install command from bun site
-4. composer installer link 
-5. php.ini extentions
-6. composer install
-7. bun install
-8. create .env file from .env.example
-9. `php artisan key:generate`
-10. `php artisan migrate` (yes)
-11. `php artisan storage:link`
-12. run laravel `composer run dev`
+# Blog
 
+Laravel blog with posts, images, tags, comments, authentication and post management.
+
+## Local setup
+
+Install PHP and Composer, plus Bun or Node.js/npm. Enable the required PHP extensions, including PDO SQLite.
+
+```sh
+composer install
+cp .env.example .env
+php artisan key:generate
+php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
+php artisan migrate
+php artisan storage:link
+bun install
+bun run build
+php artisan serve
 ```
-composer run dev
-```
+
+Open http://localhost:8000. For frontend development run `bun run dev` in a separate terminal. Run `php artisan test` to execute tests.
