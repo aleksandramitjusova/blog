@@ -14,6 +14,7 @@
                         <a>{{ __('Admin') }}</a>
                         <ul class="p-2">
                             <li><a href="{{ route('posts.index') }}">{{ __('Posts') }}</a></li>
+                            <li><a href="{{ route('tags.index') }}">{{ __('Tags') }}</a></li>
                         </ul>
                     </li>
                 @endauth
@@ -31,6 +32,7 @@
                         <summary>{{ __('Admin') }}</summary>
                         <ul class="p-2 bg-base-100 w-40 z-1">
                             <li><a href="{{ route('posts.index') }}">{{ __('Posts') }}</a></li>
+                            <li><a href="{{ route('tags.index') }}">{{ __('Tags') }}</a></li>
                         </ul>
                     </details>
                 </li>

@@ -32,10 +32,10 @@
             {{-- borked daisyUI doesnt have multiple select --}}
             <fieldset class="fieldset">
                 <legend class="fieldset-legend">{{ __('Tags') }}</legend>
-                <select multiple class="select">
-                    <option disabled selected>Pick a browser</option>
+                <select name="tags[]" multiple class="select w-full">
+                    
                     @foreach($tags as $tag)
-                        <option>{{ $tag->name }}</option>
+                        <option value="{{ $tag->id }}" @selected(in_array($tag->id, old('tags', [])))>{{ $tag->name }}</option>
                     @endforeach
                 </select>
                 <span class="label">{{ __('Optional') }}</span>
