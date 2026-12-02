@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Models\Category;
 use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
 use App\Models\Image;
@@ -29,7 +30,7 @@ class PostController extends Controller
     public function create()
     {
         $tags = Tag::all();
-        return view('posts.create', compact('tags'));
+        return view('posts.create', ['tags' => $tags, 'categories' => Category::orderBy('name')->get()]);
     }
 
     /**
@@ -37,12 +38,12 @@ class PostController extends Controller
      */
     public function store(StorePostRequest $request)
     {
-        $post = new Post($request->validated());
+        $post = new Post($request->safe()->only(['title', 'body', 'category_id']));
         // $post->title = $request->input('title');
         // $post->body = $request->input('body');
         $post->user()->associate(Auth::user());
         $post->save();
-        foreach($request->file('images') as $file) {
+        foreach(($request->file('images') ?? []) as $file) {
             $image = $file->store('', ['disk' => 'public']);
             $url = Storage::url($image);
 
@@ -51,6 +52,7 @@ class PostController extends Controller
             $image->post()->associate($post);
             $image->save();
         }
+        $post->tags()->attach($request->validated('tags', []));
         return redirect()->route('posts.index');
     }
 
@@ -59,6 +61,7 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
+        abort_unless($post->user_id === Auth::id(), 403);
         return view('posts.show', compact('post'));
     }
 
@@ -67,7 +70,8 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
-        return view('posts.edit', compact('post'));
+        abort_unless($post->user_id === Auth::id(), 403);
+        return view('posts.edit', ['post' => $post, 'categories' => Category::orderBy('name')->get()]);
     }
 
     /**
@@ -78,6 +82,7 @@ class PostController extends Controller
         // $post->title = $request->validated('title');
         // $post->body = $request->validated('body');
         //$post->fill($request->validated());
+        abort_unless($post->user_id === Auth::id(), 403);
         $post->update($request->validated());
         return redirect()->route('posts.index');
     }
@@ -87,6 +92,7 @@ class PostController extends Controller
      */
     public function destroy(Post $post)
     {
+        abort_unless($post->user_id === Auth::id(), 403);
         $post->delete();
         return redirect()->route('posts.index');
     }

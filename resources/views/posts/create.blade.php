@@ -40,6 +40,16 @@
                 </select>
                 <span class="label">Optional</span>
             </fieldset>
+            <fieldset class="fieldset">
+                <legend class="fieldset-legend">Category</legend>
+                <select name="category_id" class="select w-full">
+                    <option value="">Uncategorized</option>
+                    @foreach($categories as $category)
+                        <option value="{{ $category->id }}" @selected(old('category_id', null) == $category->id)>{{ $category->name }}</option>
+                    @endforeach
+                </select>
+                @error('category_id') <p class="text-error">{{ $message }}</p> @enderror
+            </fieldset>
             <button class="btn btn-primary">Create</button>
         </form>
     </div>

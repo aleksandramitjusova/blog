@@ -9,6 +9,7 @@
             </div>
             <ul tabindex="-1" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
                 @auth
+                    <li><a href="{{ route('feed') }}">Feed</a></li>
                     <li>
                         <a>Admin</a>
                         <ul class="p-2">
@@ -16,6 +17,7 @@
                         </ul>
                     </li>
                 @endauth
+
             </ul>
         </div>
         <a class="btn btn-ghost text-xl" href="{{ route('home') }}">{{ config('app.name') }}</a>
@@ -23,6 +25,7 @@
     <div class="navbar-center hidden lg:flex">
         <ul class="menu menu-horizontal px-1">
             @auth
+                <li><a href="{{ route('feed') }}">Feed</a></li>
                 <li>
                     <details>
                         <summary>Admin</summary>
@@ -32,6 +35,19 @@
                     </details>
                 </li>
             @endauth
+            @foreach(App\Models\Category::where('parent_id', null)->get() as $category)
+                <li>
+                    <details>
+                        <summary>{{$category->name}}</summary>
+                        <ul class="p-2 bg-base-100 w-40 z-1">
+                            <li><a href="{{ route('category', $category) }}">All</a></li>
+                            @foreach($category->children as $category)
+                                <li><a href="{{ route('category', $category) }}">{{ $category->name }}</a></li>
+                            @endforeach
+                        </ul>
+                    </details>
+                </li>
+            @endforeach
         </ul>
     </div>
     <div class="navbar-end gap-2">

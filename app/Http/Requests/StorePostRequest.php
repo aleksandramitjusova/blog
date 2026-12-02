@@ -24,8 +24,11 @@ class StorePostRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => 'required',
-            'body' => 'nullable',
+            'title' => 'required|string|max:255',
+            'body' => 'nullable|string',
+            'category_id' => 'nullable|exists:categories,id',
+            'tags' => 'sometimes|array',
+            'tags.*' => 'exists:tags,id',
             'images.*' => 'image',
         ];
     }

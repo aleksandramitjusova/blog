@@ -14,10 +14,20 @@
             </fieldset>
             <fieldset class="fieldset">
                 <legend class="fieldset-legend">Content</legend>
-                <textarea name="body" class="textarea h-36 w-full @error('body') textarea-error @enderror" placeholder="Some content here">{{ old('body') ?? $post->title }}</textarea>
+                <textarea name="body" class="textarea h-36 w-full @error('body') textarea-error @enderror" placeholder="Some content here">{{ old('body', $post->body) }}</textarea>
                 @error('body')
                     <p class="label text-error">{{$message}}</p>
                 @enderror
+            </fieldset>
+            <fieldset class="fieldset">
+                <legend class="fieldset-legend">Category</legend>
+                <select name="category_id" class="select w-full">
+                    <option value="">Uncategorized</option>
+                    @foreach($categories as $category)
+                        <option value="{{ $category->id }}" @selected(old('category_id', $post->category_id) == $category->id)>{{ $category->name }}</option>
+                    @endforeach
+                </select>
+                @error('category_id') <p class="text-error">{{ $message }}</p> @enderror
             </fieldset>
             <button class="btn btn-primary">Update</button>
         </form>
