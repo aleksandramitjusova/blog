@@ -13,7 +13,7 @@
                 <label for="email" class="fieldset-legend">{{ __('Email') }}</label>
                 <input id="email" name="email" type="email" class="input w-full @error('email') input-error @enderror" value="{{ old('email') }}" required autocomplete="email" autofocus>
                 @error('email')
-                    <p class="label text-error">{{ $message }}</p>
+                    <div class="alert alert-error mt-2" role="alert">{{ $message }}</div>
                 @enderror
             </fieldset>
             <button type="submit" class="btn btn-primary mt-4">{{ __('Email Password Reset Link') }}</button>

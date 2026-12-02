@@ -10,7 +10,7 @@
                 <label for="password" class="fieldset-legend">{{ __('Password') }}</label>
                 <input id="password" name="password" type="password" class="input w-full @error('password') input-error @enderror" required autocomplete="current-password" autofocus>
                 @error('password')
-                    <p class="label text-error">{{ $message }}</p>
+                    <div class="alert alert-error mt-2" role="alert">{{ $message }}</div>
                 @enderror
             </fieldset>
             <button type="submit" class="btn btn-primary mt-4">{{ __('Confirm') }}</button>

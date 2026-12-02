@@ -10,21 +10,21 @@
                 <label for="email" class="fieldset-legend">{{ __('Email') }}</label>
                 <input id="email" name="email" type="email" class="input w-full @error('email') input-error @enderror" value="{{ old('email', $request->email) }}" required autocomplete="username" autofocus>
                 @error('email')
-                    <p class="label text-error">{{ $message }}</p>
+                    <div class="alert alert-error mt-2" role="alert">{{ $message }}</div>
                 @enderror
             </fieldset>
             <fieldset class="fieldset">
                 <label for="password" class="fieldset-legend">{{ __('Password') }}</label>
                 <input id="password" name="password" type="password" class="input w-full @error('password') input-error @enderror" required autocomplete="new-password">
                 @error('password')
-                    <p class="label text-error">{{ $message }}</p>
+                    <div class="alert alert-error mt-2" role="alert">{{ $message }}</div>
                 @enderror
             </fieldset>
             <fieldset class="fieldset">
                 <label for="password_confirmation" class="fieldset-legend">{{ __('Confirm Password') }}</label>
                 <input id="password_confirmation" name="password_confirmation" type="password" class="input w-full @error('password_confirmation') input-error @enderror" required autocomplete="new-password">
                 @error('password_confirmation')
-                    <p class="label text-error">{{ $message }}</p>
+                    <div class="alert alert-error mt-2" role="alert">{{ $message }}</div>
                 @enderror
             </fieldset>
             <button type="submit" class="btn btn-primary mt-4">{{ __('Reset Password') }}</button>

@@ -11,7 +11,7 @@
                 <label for="delete_account_password" class="fieldset-legend">{{ __('Password') }}</label>
                 <input id="delete_account_password" name="password" type="password" class="input w-full @error('password', 'userDeletion') input-error @enderror" required autocomplete="current-password">
                 @error('password', 'userDeletion')
-                    <p class="label text-error">{{ $message }}</p>
+                    <div class="alert alert-error mt-2" role="alert">{{ $message }}</div>
                 @enderror
             </fieldset>
             <button type="submit" class="btn btn-error mt-4">{{ __('Permanently Delete Account') }}</button>

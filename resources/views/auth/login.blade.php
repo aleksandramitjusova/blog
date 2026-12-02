@@ -15,7 +15,7 @@
                 <input name="email" value="{{ old('email') }}" type="email"
                     class="input w-full @error('email') input-error @enderror" required autocomplete="username" />
                 @error('email')
-                    <p class="label text-error">{{ $message }}</p>
+                    <div class="alert alert-error mt-2" role="alert">{{ $message }}</div>
                 @enderror
             </fieldset>
 
@@ -25,7 +25,7 @@
                 <input name="password" type="password" class="input w-full @error('password') input-error @enderror"
                     required autocomplete="current-password" />
                 @error('password')
-                    <p class="label text-error">{{ $message }}</p>
+                    <div class="alert alert-error mt-2" role="alert">{{ $message }}</div>
                 @enderror
             </fieldset>
 

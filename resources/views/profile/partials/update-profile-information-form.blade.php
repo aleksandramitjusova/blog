@@ -9,26 +9,26 @@
                 <label for="name" class="fieldset-legend">{{ __('Name') }}</label>
                 <input id="name" name="name" type="text" class="input w-full @error('name') input-error @enderror" value="{{ old('name', $user->name) }}" required autocomplete="name">
                 @error('name')
-                    <p class="label text-error">{{ $message }}</p>
+                    <div class="alert alert-error mt-2" role="alert">{{ $message }}</div>
                 @enderror
             </fieldset>
             <fieldset class="fieldset">
                 <label for="email" class="fieldset-legend">{{ __('Email') }}</label>
                 <input id="email" name="email" type="email" class="input w-full @error('email') input-error @enderror" value="{{ old('email', $user->email) }}" required autocomplete="username">
                 @error('email')
-                    <p class="label text-error">{{ $message }}</p>
+                    <div class="alert alert-error mt-2" role="alert">{{ $message }}</div>
                 @enderror
             </fieldset>
         @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
             <p>{{ __('Your email address is unverified.') }}</p>
             <button type="submit" form="send-verification" class="btn btn-link">{{ __('Click here to re-send the verification email.') }}</button>
             @if (session('status') === 'verification-link-sent')
-                <p class="text-success">{{ __('A new verification link has been sent to your email address.') }}</p>
+                <div class="alert alert-success mt-2" role="status">{{ __('A new verification link has been sent to your email address.') }}</div>
             @endif
         @endif
             <button type="submit" class="btn btn-primary mt-4">{{ __('Save') }}</button>
         @if (session('status') === 'profile-updated')
-            <p class="text-success" role="status">{{ __('Saved.') }}</p>
+            <div class="alert alert-success mt-2" role="status">{{ __('Saved.') }}</div>
         @endif
     </form>
 </section>
