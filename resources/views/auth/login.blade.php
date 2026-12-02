@@ -2,7 +2,9 @@
 @section('content')
     <div class="container mx-auto">
         <!-- Session Status -->
-        <x-auth-session-status class="mb-4" :status="session('status')" />
+                    @if (session('status'))
+                <div class="alert alert-success mb-4" role="status">{{ session('status') }}</div>
+            @endif
 
         <form method="POST" action="{{ route('login') }}" class="card bg-base-300 shadow-sm w-2/3 mx-auto p-3">
             @csrf
@@ -29,9 +31,9 @@
 
             <!-- Remember Me -->
             <fieldset class="fieldset">
-                <legend class="fieldset-legend">Login options</legend>
+                <legend class="fieldset-legend">{{ __('Login options') }}</legend>
                 <label class="label">
-                    <input name="remember" type="checkbox" checked="checked" class="checkbox" />
+                    <input name="remember" type="checkbox" @checked(old('remember')) class="checkbox" />
                     @lang('Remember me')
                 </label>
             </fieldset>

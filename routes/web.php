@@ -18,4 +18,5 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 Route::get('/dashboard', fn () => view('dashboard'))->middleware(['auth', 'verified'])->name('dashboard');
+Route::view('/secure', 'secure')->middleware(['auth', 'password.confirm'])->name('secure');
 require __DIR__.'/auth.php';

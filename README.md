@@ -199,3 +199,46 @@ bun run build
 - **Vite manifest not found:** käivita `bun install` ja `bun run build`.
 - **Pordil 8000 töötab teine server:** peata teine server või käivita `php artisan serve --port=8001`.
 - **Seadistuse muudatused ei kajastu:** käivita `php artisan config:clear`.
+
+## 11. Vaikimisi arendaja kasutaja ja näidisandmed
+
+Soovi korral loo kohalik testkasutaja. Genereeri parooliräsi Tinkeris:
+
+```powershell
+php artisan tinker
+```
+
+```php
+Hash::make('SIIN-SINU-KOHALIK-TESTPAROOL')
+exit
+```
+
+Asenda näidisparool enda unikaalse kohaliku testparooliga. Tinker võib käsud ajalukku salvestada, seega ära kasuta päris konto parooli. Kopeeri saadud räsi kohalikku .env faili ühekordsete jutumärkide vahele:
+
+```dotenv
+DEFAULT_USER_NAME="Test User"
+DEFAULT_USER_EMAIL=test@example.test
+DEFAULT_USER_PASSWORD_HASH='$2y$...'
+```
+
+Asenda kogu näidisräsi tegeliku räsiga. Tühja räsi korral vaikimisi kasutajat ei looda. Kui sama e-postiga kasutaja on juba olemas, seeder tema parooli ei muuda.
+
+```powershell
+php artisan db:seed --class=UserSeeder
+```
+
+Täieliku näidisandmestiku jaoks kasuta tühja kohalikku andmebaasi:
+
+```powershell
+php artisan migrate --seed
+```
+
+Täielik seeder lisab palju näidispostitusi ja teisi andmeid; ära käivita seda korduvalt päris andmetega andmebaasis. Kui kasutad Buni asemel npm-i, kasuta järjepidevalt `npm install` ning `npm run build` (arendamisel `npm run dev`).
+
+## 12. Autentimise kontroll
+
+- Ava /forgot-password, sisesta kohaliku testkasutaja e-post ja leia taastamislink failist storage/logs/laravel.log. MAIL_MAILER=log korral päris kirja ei saadeta.
+- Ava /secure: külaline suunatakse sisselogimisele, sisseloginud kasutajalt küsitakse vajaduse korral parooli kinnitamist.
+- Ava /profile ja kontrolli nime, e-posti ning parooli muutmist. Konto kustutamist testi üksnes ajutise testkontoga.
+- Ava /dashboard: kinnitamata e-postiga kasutaja suunatakse kinnitamise lehele.
+- Ava /admin/posts kahe erineva kasutajaga ning kontrolli, et kumbki näeb ainult enda postitusi.
